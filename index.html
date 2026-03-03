@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Block Blast ❤</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-screen" class="modal">
+        <div class="modal-content">
+            <h2 style="color: var(--accent); display: flex; align-items: center; justify-content: center; gap: 10px;">
+                <span class="title-icon">■</span>
+                BLOCK BLAST
+                <span class="title-icon">■</span>
+            </h2>
+            <h4 style="color: var(--accent);">Accede con tu nombre y guarda tu progreso</h4>
+            <input type="text" id="username-input" placeholder="Escribe tu nombre aquí" maxlength="15">
+            <button onclick="login()" style="width: 100%;">ENTRAR</button>
+        </div>
+    </div>
+    <div id="game-ui" style="display: none;">
+        <div class="game-container">
+            <div class="score-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                    <div id="user-display">Jugador: -</div>
+                    <button onclick="logout()" style="padding: 4px 8px; font-size: 0.6rem; background: var(--danger);">SALIR</button>
+                </div>
+                <div id="level-display">Nivel: 1</div><br>
+                <span>PUNTUACIÓN</span>
+                <h1 id="score">0</h1>
+            </div>
+
+            <canvas id="gameCanvas"></canvas>
+            <div id="inventory" class="inventory"></div>
+
+            <div style="margin-top: 20px;">
+                <button class="reset-btn" onclick="resetGame()">REINICIAR</button>
+                <button class="reset-btn" onclick="hardReset()" style="border-color: #ff9f1c; color: #ff9f1c; margin-left: 10px;">
+    BORRAR TODO
+</button>
+               
+            </div>
+        </div>
+    </div>
+
+    <div id="achievement-toast">
+        <span class="title"></span>
+        <span class="desc"></span>
+    </div>
+    <div id="system-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <h2 id="modal-title" style="color: var(--accent);">AVISO</h2>
+        <p id="modal-message"></p>
+        <div style="display: flex; gap: 10px; justify-content: center; margin-top: 20px;">
+            <button id="modal-confirm-btn">ACEPTAR</button>
+            <button id="modal-cancel-btn" class="reset-btn" style="margin-top:0; display:none;">CANCELAR</button>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

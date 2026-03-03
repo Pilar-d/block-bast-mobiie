@@ -1,0 +1,263 @@
+:root {
+    --bg: #0f172a;
+    --grid-empty: #121a2e;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.3);
+    --danger: #f43f5e;
+    --glass: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    color: white;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    touch-action: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 440px;
+    padding: 20px;
+    box-sizing: border-box;
+    /* Evita que se corte en pantallas muy pequeñas */
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* CAJA DE PUNTUACIÓN ESTILO PREMIUM */
+.score-box {
+    background: var(--glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    padding: 12px 20px;
+    border-radius: 24px;
+    width: 100%;
+    margin-bottom: 20px;
+    box-sizing: border-box;
+    box-shadow: 
+        0 10px 25px -5px rgba(0, 0, 0, 0.4),
+        inset 0 1px 1px rgba(255, 255, 255, 0.1);
+}
+
+#score {
+    font-size: clamp(2.2rem, 9vw, 3.8rem);
+    margin: 0;
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff 30%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+    line-height: 1.1;
+}
+
+#level-display {
+    text-transform: uppercase;
+    font-size: 0.90rem;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 800;
+    opacity: 0.9;
+}
+
+/* CANVAS CON BISELADO */
+canvas {
+    background: var(--grid-empty);
+    border-radius: 20px;
+    border: 3px solid #1e293b;
+    width: 100% !important;
+    max-width: 400px;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    touch-action: none;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.5),
+        inset 0 0 15px rgba(0,0,0,0.5);
+}
+
+/* INVENTARIO MEJORADO */
+.inventory {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 400px;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 10px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 20px;
+}
+
+.piece-canvas {
+    flex: 1;
+    max-width: 100px;
+    aspect-ratio: 1 / 1;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    cursor: grab;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.piece-canvas:active {
+    transform: scale(0.95);
+    cursor: grabbing;
+}
+
+button[onclick="hardReset()"]:active {
+    background: #ff9f1c;
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 159, 28, 0.4);
+}
+
+/* CLON DE ARRASTRE MÓVIL */
+.dragging-mobile {
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: scale(0.8) translateY(-80px); 
+    opacity: 0.7;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+    transition: transform 0.1s ease-out, opacity 0.2s; /* Transición para ocultar */
+}
+
+.dragging-mobile.hidden {
+    opacity: 0;
+    transform: scale(0.5) translateY(-80px); /* Se encoge al desaparecer */
+}
+
+/* BOTONES */
+button {
+    background: linear-gradient(135deg, var(--accent), #0284c7);
+    color: #0f172a;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #0369a1;
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #0369a1;
+}
+
+.reset-btn {
+    background: transparent;
+    border: 2px solid var(--danger);
+    color: var(--danger);
+    box-shadow: none;
+    margin-top: 15px;
+}
+
+.reset-btn:active {
+    background: var(--danger);
+    color: white;
+}
+
+/* MODALES Y SISTEMA */
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(7, 10, 19, 0.85);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background: #1e293b;
+    padding: 35px;
+    border-radius: 28px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    width: 88%;
+    max-width: 340px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+}
+
+input {
+    background: rgba(15, 23, 42, 0.6);
+    border: 2px solid var(--glass-border);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    width: 100%;
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* TOAST DE LOGROS */
+#achievement-toast {
+    position: fixed;
+    bottom: 30px;
+    right: -400px;
+    background: #1e293b;
+    border-left: 5px solid var(--accent);
+    padding: 18px 25px;
+    border-radius: 15px;
+    transition: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 3000;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#achievement-toast.show {
+    right: 20px;
+}
+
+#achievement-toast .title {
+    color: var(--accent);
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* TRANSICIONES DE PANTALLA */
+.fade-out { opacity: 0; transform: scale(0.9); transition: 0.4s; }
+.fade-in { opacity: 1; transform: scale(1); transition: 0.4s; }
+
+/* RESTRICCIÓN DE RESPONSIVIDAD EXTREMA */
+@media (max-height: 700px) {
+    .score-box { margin-bottom: 10px; padding: 8px; }
+    #score { font-size: 2.2rem; }
+    .inventory { margin-top: 15px; }
+}
+
+.title-icon {
+    display: inline-block;
+    color: var(--accent);
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+    font-size: 1.5rem;
+    animation: pulseIcon 2s infinite ease-in-out;
+}
+
+@keyframes pulseIcon {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+}
